@@ -1,4 +1,6 @@
-Short version. The full plan is in [docs/project_plan.md](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/docs/project_plan.md); if the two disagree, that file wins.
+**MICCAI plan: microscope point clouds to correct digital-twin drilling.**
+Source of truth is [docs/project_plan.md](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/docs/project_plan.md); if the two disagree, that file wins.
+Notes and slides live in the [Overleaf project](#).
 
 ## Question
 The digital twin removes voxels as the tracked drill moves. Open loop (optical tracker only) it matches the post-op scan with [result removed]. Can stereo microscope point clouds correct the twin and raise that score?
@@ -7,26 +9,26 @@ The digital twin removes voxels as the tracked drill moves. Open loop (optical t
 | Date | Milestone |
 |---|---|
 | Jan 20, 2027 | All work that doesn't need the physical setup (sim, code, writing) |
-| Feb 25, 2027 | MICCAI paper deadline |
+| Feb 25, 2027 | MICCAI paper deadline (per Juan) |
 | Early March 2027 | IROS, as backup |
 
 ## Simulation (no lab needed)
-1. Run the AMBF + SAINT demo.
-2. Build two scenes: correct phantom, and one with injected registration/calibration error.
-3. Add two pinhole cameras matching the microscope calibration.
-4. Render depth and back-project to point clouds.
-5. Align the observed surface to the twin's predicted surface and update the twin.
-6. Evaluate Dice of removed voxels against the error-free twin.
+1. Run the AMBF + SAINT demo: `bash scripts/run_demo.sh` (see the [README](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/README.md)).
+2. Build two scenes: the correct phantom, and one with injected registration/calibration error. Both are set up through the ADF/YAML configs in `volumetric_drilling_saint` (`ADF/`, `launch.yaml`).
+3. Add two pinhole cameras matching the microscope calibration, looking down at the phantom.
+4. Render depth and back-project it to point clouds.
+5. Correction algorithm: align the observed surface to the twin's predicted surface, then update the twin.
+6. Evaluate: Dice of removed voxels against the error-free twin.
 
 ## Real data (prep now, lab test in spring)
-- Stereo calibration of the microscope on the C2 image set.
-- Point clouds from calibrated pairs: SGBM baseline vs. FoundationStereo.
+- Stereo calibration of the microscope on the `C2/` image set with [OpencvCameraCalibration](https://github.com/jabarragann/OpencvCameraCalibration) (board details on [Repositories](Repositories#microscope-stereo-calibration)).
+- Point clouds from calibrated pairs: SGBM baseline vs. [FoundationStereo](https://github.com/NVlabs/FoundationStereo).
 
 ## Needed from Juan
-- Recorded trajectories and post-drill segmentations for the 8 sessions
-- Microscope calibration for the sim cameras
-- Dice evaluation script
+- [ ] Recorded trajectories and post-drill segmentations for the 8 sessions
+- [ ] Microscope calibration to use for the sim cameras
+- [ ] Dice evaluation script
 
-## Open problems
+## Open problems Juan flagged
 1. Reliable 6D drill pose tracking from the microscope view
-2. Intraoperative refinement of registration to the digital twin (this paper)
+2. Intraoperative refinement of registration to the digital twin (**this paper**)
