@@ -5,9 +5,6 @@ Research from the SMARTS Lab on the SAINT surgical navigation system: stereo mic
 - [Repositories](Repositories): project code and the external repositories it builds on
 - [Papers](Papers): related work
 
-## Overleaf
-- [Overleaf project](#): notes and slides
-
 ## Code repository
 - [README](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/README.md): installation, build and demo
 - [Mac VM setup](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/mac/README.md)
