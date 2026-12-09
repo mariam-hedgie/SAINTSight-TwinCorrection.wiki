@@ -1,5 +1,5 @@
-## Ours
-[computer-assisted-surgery](https://github.com/mariam-hedgie/computer-assisted-surgery): new code goes here.
+## Project code
+[computer-assisted-surgery](https://github.com/mariam-hedgie/computer-assisted-surgery): code for this project.
 
 ## Simulator (ROS 2 workspace)
 | Repo | Branch | What it is |
@@ -18,9 +18,9 @@
 | [saint_phantoms](https://github.com/jabarragann/saint_phantoms) | main |
 | [FoundationStereo](https://github.com/NVlabs/FoundationStereo) | master |
 
-Branches come from `deps/*.repos`. Exact commits for the simulator repos are pinned in [deps/ros.lock.repos](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/deps/ros.lock.repos).
+Branches are listed in `deps/*.repos`. Exact commits for the simulator repos are pinned in [deps/ros.lock.repos](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/deps/ros.lock.repos).
 
 ## Microscope stereo calibration
 Script: [stereo_camera_calibration_charuco_board.sh](https://github.com/jabarragann/OpencvCameraCalibration/blob/main/bash_scripts/stereo_camera_calibration_charuco_board.sh)
 
-ChArUco board 10 x 7, squares 5 mm, markers 3 mm.
+ChArUco board: 10 × 7 squares, 5 mm squares, 3 mm markers.
