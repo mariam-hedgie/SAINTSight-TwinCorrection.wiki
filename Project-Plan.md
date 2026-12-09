@@ -1,39 +1,33 @@
-**MICCAI plan: microscope point clouds to correct digital-twin drilling.**
-Source of truth is [docs/project_plan.md](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/docs/project_plan.md); if the two disagree, that file wins.
-Notes and slides live in the [Overleaf project](#).
+**Goal: use stereo microscope point clouds to correct a surgical drilling digital twin.**
+Notes and slides are kept in the project's [Overleaf](#).
 
-## Question
-The digital twin removes voxels as the tracked drill moves. Open loop (optical tracker only) it matches the post-op scan with [result removed]. Can stereo microscope point clouds correct the twin and raise that score?
+## Research question
+The digital twin removes voxels as the tracked drill moves. Running open loop, with the optical tracker alone, it matches the post-operative scan with a [result removed]. Can stereo microscope point clouds correct the twin during drilling and improve that agreement?
 
-## Deadlines
+## Timeline
 | Date | Milestone |
 |---|---|
-| Jan 20, 2027 | All work that doesn't need the physical setup (sim, code, writing) |
-| Feb 25, 2027 | MICCAI paper deadline (per Juan) |
-| Early March 2027 | IROS, as backup |
+| Jan 20, 2027 | Simulation, code and writing complete (work that does not need the physical setup) |
+| Feb 25, 2027 | MICCAI 2027 paper deadline |
+| Early March 2027 | IROS (alternative venue) |
 
-## Simulation (no lab needed)
-1. Run the AMBF + SAINT demo: `bash scripts/run_demo.sh` (see the [README](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/README.md)).
-2. Build two scenes: the correct phantom, and one with injected registration/calibration error. Both are set up through the ADF/YAML configs in `volumetric_drilling_saint` (`ADF/`, `launch.yaml`).
-3. Add two pinhole cameras matching the microscope calibration, looking down at the phantom.
+## Simulation
+1. Run the AMBF + SAINT demo with `bash scripts/run_demo.sh` (see the [README](https://github.com/mariam-hedgie/computer-assisted-surgery/blob/main/README.md)).
+2. Build two scenes: the correctly registered phantom, and one with injected registration and calibration error. Both are configured through the ADF and YAML files in `volumetric_drilling_saint` (`ADF/`, `launch.yaml`).
+3. Add two pinhole cameras that match the microscope calibration, looking down at the phantom.
 4. Render depth and back-project it to point clouds.
-5. Correction algorithm: align the observed surface to the twin's predicted surface, then update the twin.
-6. Evaluate: Dice of removed voxels against the error-free twin.
+5. Correction: align the observed surface to the twin's predicted surface, then update the twin.
+6. Evaluation: Dice of removed voxels against the error-free twin.
 
-## Real data (prep now, lab test in spring)
+## Real data
 - Stereo calibration of the microscope on the `C2/` image set with [OpencvCameraCalibration](https://github.com/jabarragann/OpencvCameraCalibration) (board details on [Repositories](Repositories#microscope-stereo-calibration)).
-- Point clouds from calibrated pairs: SGBM baseline vs. [FoundationStereo](https://github.com/NVlabs/FoundationStereo).
+- Point clouds from calibrated stereo pairs: an SGBM baseline compared with [FoundationStereo](https://github.com/NVlabs/FoundationStereo).
+- Phantom experiments with the physical setup are planned for spring 2027.
 
-## Needed from Juan
-- [ ] Recorded trajectories and post-drill segmentations for the 8 sessions
-- [ ] Microscope calibration to use for the sim cameras
-- [ ] Dice evaluation script
+## Open problems
+1. Reliable 6D drill pose tracking from the microscope view.
+2. Intraoperative refinement of the registration to the digital twin (the focus of this project).
 
-## Open problems Juan flagged
-1. Reliable 6D drill pose tracking from the microscope view
-2. Intraoperative refinement of registration to the digital twin (**this paper**)
-
-## Future plans
-After the MICCAI work, two directions:
+## Future directions
 - **Multimodal robustness:** keep the twin reliable when vision degrades (glare, blur, occlusion, low texture) by combining stereo with other signals, such as the optical tracker and drill data.
-- **Supervised autonomy:** use the corrected twin and its safety map for drilling that a surgeon supervises, with the system proposing or limiting motion and the surgeon approving it.
+- **Supervised autonomy:** use the corrected twin and its safety map for drilling supervised by a surgeon, with the system proposing or limiting motion and the surgeon approving it.
