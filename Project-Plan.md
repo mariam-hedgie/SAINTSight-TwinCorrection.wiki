@@ -32,3 +32,8 @@ The digital twin removes voxels as the tracked drill moves. Open loop (optical t
 ## Open problems Juan flagged
 1. Reliable 6D drill pose tracking from the microscope view
 2. Intraoperative refinement of registration to the digital twin (**this paper**)
+
+## Future plans
+After the MICCAI work, two directions:
+- **Multimodal robustness:** keep the twin reliable when vision degrades (glare, blur, occlusion, low texture) by combining stereo with other signals, such as the optical tracker and drill data.
+- **Supervised autonomy:** use the corrected twin and its safety map for drilling that a surgeon supervises, with the system proposing or limiting motion and the surgeon approving it.
