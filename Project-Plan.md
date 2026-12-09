@@ -1,8 +1,7 @@
 **Goal: use stereo microscope point clouds to correct a surgical drilling digital twin.**
-Notes and slides are kept in the project's [Overleaf](#).
 
 ## Research question
-The digital twin removes voxels as the tracked drill moves. Running open loop, with the optical tracker alone, it matches the post-operative scan with a [result removed]. Can stereo microscope point clouds correct the twin during drilling and improve that agreement?
+The digital twin removes voxels as the tracked drill moves. Running open loop, with the optical tracker alone, its agreement with the post-operative scan is limited by registration and calibration error. Can stereo microscope point clouds correct the twin during drilling and improve that agreement?
 
 ## Timeline
 | Date | Milestone |
