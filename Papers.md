@@ -6,7 +6,7 @@
 - Shu et al. *Twin-S: a digital twin for skull base surgery*. IJCARS 18(6), 2023. [DOI](https://doi.org/10.1007/s11548-023-02863-9)
 - Munawar et al. *Fully immersive virtual reality for skull-base surgery: surgical training and beyond*. IJCARS 19(1), 2024. [DOI](https://doi.org/10.1007/s11548-023-02956-5)
 - Mao, Creighton, Taylor, Sahu. *Speak, Segment, Track, Navigate: An Interactive System for Video-Guided Skull-Base Surgery*. 2026. [arXiv 2603.16024](https://arxiv.org/abs/2603.16024)
-- Li et al. *TATOO: vision-based joint tracking of anatomy and tool for skull-base surgery*. IJCARS 18(7), 2023.
+- Li et al. *TAToo: vision-based joint tracking of anatomy and tool for skull-base surgery*. IJCARS 18(7), 2023. [DOI](https://doi.org/10.1007/s11548-023-02959-2), [free full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11332659/), [code](https://github.com/mli0603/TAToo). Markerless tracking of skull and drill from stereo microscope video. Phantom inter-frame translation error: 0.2 mm skull, 4.8 mm drill (optical tracker as reference).
 
 ## Drilling guidance
 - Wang, Ishida, Usevitch, Venkatesh, Wang, Armand. *Critical Anatomy-Preserving and Terrain-Augmenting Navigation (CAPTAiN): Application to Laminectomy Surgical Education*. IEEE T-MRB 7(3), 2025. [IEEE Xplore](https://ieeexplore.ieee.org/document/11082416)

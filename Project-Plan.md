@@ -23,6 +23,14 @@ The digital twin removes voxels as the tracked drill moves. Running open loop, w
 - Point clouds from calibrated stereo pairs: an SGBM baseline compared with [FoundationStereo](https://github.com/NVlabs/FoundationStereo).
 - Phantom experiments with the physical setup are planned for spring 2027.
 
+### Ground truth camera (candidate)
+[Intel RealSense D405](https://www.realsenseai.com/depth-camera-d405/) (82635DSD405), a short-range stereo depth camera.
+
+**Use it for ground truth only. It is not an input to the calibration or correction pipeline.** The method uses the stereo microscope alone.
+
+- Ideal range 7 to 50 cm; depth up to 1280 x 720 at up to 90 fps.
+- Listed depth accuracy is +/- 2% at 50 cm. Accuracy at our working distance needs to be measured before relying on it as ground truth.
+
 ## Open problems
 1. Reliable 6D drill pose tracking from the microscope view.
 2. Intraoperative refinement of the registration to the digital twin (the focus of this project).
