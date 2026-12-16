@@ -13,3 +13,7 @@
 
 ## Stereo depth
 - Wen et al. *FoundationStereo: Zero-Shot Stereo Matching*. CVPR 2025. [Code](https://github.com/NVlabs/FoundationStereo)
+
+## Chipping at edges and corners
+For later; not part of the current work.
+- Chai, Lawn. *Edge chipping of brittle materials: effect of side-wall inclination and loading angle*. Int J Fract 145, 2007. [DOI](https://doi.org/10.1007/s10704-007-9113-2), [NIST](https://www.nist.gov/publications/edge-chipping-brittle-materials-effect-side-wall-inclination-and-loading-angle). Sharper edges, and contact closer to the edge, chip at lower force. Tested on glass with a static indenter, not a drill on dental stone.

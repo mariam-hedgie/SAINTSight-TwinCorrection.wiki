@@ -38,3 +38,4 @@ The digital twin removes voxels as the tracked drill moves. Running open loop, w
 ## Future directions
 - **Multimodal robustness:** keep the twin reliable when vision degrades (glare, blur, occlusion, low texture) by combining stereo with other signals, such as the optical tracker and drill data.
 - **Supervised autonomy:** use the corrected twin and its safety map for drilling supervised by a surgeon, with the system proposing or limiting motion and the surgeon approving it.
+- **Chipping at sharp edges and corners (not considered yet):** experience suggests these chip more. The simulator removes only voxels the drill touches, so it does not model material breaking off beyond the burr. See [Papers](Papers#chipping-at-edges-and-corners).
